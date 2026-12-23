@@ -100,17 +100,29 @@
 
   <main id="main-content">
     <section id="about" class="section hero-section" aria-labelledby="hero-heading">
-      <div class="container hero-content">
-        <p class="eyebrow">Lorem Ipsum</p>
-        <h1 id="hero-heading" class="hero-title">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
-        </h1>
-        <p class="hero-summary">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">View Selected Work</a>
-          <a class="btn btn-secondary" href="#experience">Work History</a>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow">Lorem Ipsum</p>
+          <h1 id="hero-heading" class="hero-title">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+          </h1>
+          <p class="hero-summary">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Selected Work</a>
+            <a class="btn btn-secondary" href="#experience">Work History</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="aries_v.png"
+            alt="Portrait of Aries Vitalista"
+            class="hero-photo"
+            width="240"
+            height="250"
+          >
         </div>
       </div>
     </section>
@@ -118,20 +130,10 @@
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2 id="projects-heading" class="section-title">Selected Projects</h2>
-            <p class="section-subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-          </div>
-
-          <div class="filter-group" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="full-stack" aria-pressed="false">Full-Stack</button>
-            <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend</button>
-            <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
-          </div>
+          <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+          <p class="section-subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </div>
 
-        <p class="results-count" id="results-count" aria-live="polite"></p>
         <div class="project-grid" id="project-grid"></div>
       </div>
     </section>
@@ -254,6 +256,7 @@
       </div>
       <button type="button" class="dialog-close" id="dialog-close" aria-label="Close project details">Close</button>
     </div>
+    <img id="dialog-image" class="dialog-image" src="" alt="">
     <p id="dialog-summary" class="dialog-summary"></p>
     <div class="dialog-section">
       <h4 class="dialog-subtitle">Architecture &amp; Outcome</h4>
@@ -262,6 +265,9 @@
     <div class="dialog-section">
       <h4 class="dialog-subtitle">Technologies</h4>
       <ul id="dialog-tags" class="tag-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <a id="dialog-link" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Visit Live Site</a>
     </div>
   </dialog>
 

@@ -2,28 +2,34 @@
 
 const PROJECTS = [
   {
-    id: "inventory-ledger-api",
-    title: "Lorem Ipsum Dolor",
-    category: "backend",
-    year: "2026",
+    id: "megamanpower",
+    title: "Mega Manpower",
+    category: "full-stack",
+    year: "2025",
+    image: "megamanpower.png",
+    url: "https://megamanpower.app",
     summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
     outcome: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     tags: ["Lorem", "Ipsum", "Dolor", "Sit"]
   },
   {
-    id: "clinic-booking-portal",
-    title: "Consectetur Adipiscing Elit",
+    id: "timeman",
+    title: "Time M.A.N.",
     category: "full-stack",
     year: "2025",
+    image: "timeman.png",
+    url: "https://timeman.works",
     summary: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
     outcome: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
     tags: ["Amet", "Consectetur", "Elit", "Tempor"]
   },
   {
-    id: "invoice-tax-calculator",
-    title: "Sed Do Eiusmod Tempor",
-    category: "frontend",
-    year: "2025",
+    id: "checkapp",
+    title: "CheckApp",
+    category: "full-stack",
+    year: "2026",
+    image: "checkapp.png",
+    url: "https://checkapp.now",
     summary: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
     outcome: "Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.",
     tags: ["Labore", "Dolore", "Magna"]
@@ -63,6 +69,11 @@ function createElement(tag, className = "", text = "") {
 function buildProjectCard(project, onSelect) {
   const card = createElement("article", "project-card");
 
+  const thumb = createElement("img", "project-thumb");
+  thumb.src = project.image;
+  thumb.alt = `${project.title} screenshot`;
+  thumb.loading = "lazy";
+
   const meta = createElement("div", "project-meta");
   const categoryLabel = CATEGORY_LABELS[project.category] || project.category;
   meta.append(
@@ -78,14 +89,23 @@ function buildProjectCard(project, onSelect) {
     tagList.appendChild(createElement("li", "tag", tagText));
   });
 
+  const actions = createElement("div", "card-actions");
+
   const actionBtn = createElement("button", "card-action", "View Details");
   actionBtn.type = "button";
   actionBtn.addEventListener("click", () => onSelect(project));
 
-  const body = createElement("div");
-  body.append(meta, title, summary, tagList);
+  const visitLink = createElement("a", "card-link", "Visit Site");
+  visitLink.href = project.url;
+  visitLink.target = "_blank";
+  visitLink.rel = "noopener noreferrer";
 
-  card.append(body, actionBtn);
+  actions.append(actionBtn, visitLink);
+
+  const body = createElement("div");
+  body.append(thumb, meta, title, summary, tagList);
+
+  card.append(body, actions);
   return card;
 }
 
@@ -136,15 +156,13 @@ function initTheme() {
 function initPortfolio() {
   initTheme();
   const grid = document.getElementById("project-grid");
-  const resultsCount = document.getElementById("results-count");
-  const filterButtons = document.querySelectorAll(".filter-btn");
   const navToggle = document.getElementById("nav-toggle");
   const primaryNav = document.getElementById("primary-nav");
   const dialog = document.getElementById("project-dialog");
   const dialogClose = document.getElementById("dialog-close");
   const yearEl = document.getElementById("current-year");
 
-  if (!grid || !resultsCount || !dialog || !dialogClose) {
+  if (!grid || !dialog || !dialogClose) {
     return;
   }
 
@@ -159,8 +177,12 @@ function initPortfolio() {
     document.getElementById("dialog-category").textContent =
       `${CATEGORY_LABELS[project.category] || project.category} · ${project.year}`;
     document.getElementById("dialog-title").textContent = project.title;
+    const dialogImage = document.getElementById("dialog-image");
+    dialogImage.src = project.image;
+    dialogImage.alt = `${project.title} screenshot`;
     document.getElementById("dialog-summary").textContent = project.summary;
     document.getElementById("dialog-outcome").textContent = project.outcome;
+    document.getElementById("dialog-link").href = project.url;
 
     const dialogTags = document.getElementById("dialog-tags");
     dialogTags.replaceChildren();
@@ -171,31 +193,12 @@ function initPortfolio() {
     dialog.showModal();
   };
 
-  const renderProjects = (filter) => {
-    const filtered = filter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === filter);
-
+  const renderProjects = () => {
     grid.replaceChildren();
-    filtered.forEach((project) => {
+    PROJECTS.forEach((project) => {
       grid.appendChild(buildProjectCard(project, openProjectDialog));
     });
-
-    const label = filtered.length === 1 ? "project" : "projects";
-    resultsCount.textContent = `Showing ${filtered.length} ${label}`;
   };
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selectedFilter = button.dataset.filter || "all";
-      filterButtons.forEach((btn) => {
-        const isCurrent = btn === button;
-        btn.classList.toggle("is-active", isCurrent);
-        btn.setAttribute("aria-pressed", String(isCurrent));
-      });
-      renderProjects(selectedFilter);
-    });
-  });
 
   dialogClose.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
@@ -218,7 +221,7 @@ function initPortfolio() {
     });
   }
 
-  renderProjects("all");
+  renderProjects();
 }
 
 document.addEventListener("DOMContentLoaded", initPortfolio);
