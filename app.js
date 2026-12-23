@@ -3,30 +3,30 @@
 const PROJECTS = [
   {
     id: "inventory-ledger-api",
-    title: "Inventory Ledger API",
+    title: "Lorem Ipsum Dolor",
     category: "backend",
     year: "2026",
-    summary: "Transactional REST service for tracking warehouse stock movements with pessimistic row locking.",
-    outcome: "Prevented overselling under concurrent checkout requests using SELECT ... FOR UPDATE and idempotency keys.",
-    tags: ["PHP", "MySQL", "REST API", "Transactions"]
+    summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+    outcome: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    tags: ["Lorem", "Ipsum", "Dolor", "Sit"]
   },
   {
     id: "clinic-booking-portal",
-    title: "Clinic Appointment Portal",
+    title: "Consectetur Adipiscing Elit",
     category: "full-stack",
     year: "2025",
-    summary: "Patient scheduling web app with role-based access control and server-validated time slots.",
-    outcome: "Cut double-booking incidents to zero by enforcing unique slot constraints at the database layer.",
-    tags: ["HTML5", "CSS3", "JavaScript", "PostgreSQL"]
+    summary: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
+    outcome: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    tags: ["Amet", "Consectetur", "Elit", "Tempor"]
   },
   {
     id: "invoice-tax-calculator",
-    title: "Invoice & Tax Breakdown UI",
+    title: "Sed Do Eiusmod Tempor",
     category: "frontend",
     year: "2025",
-    summary: "Accessible browser-based invoice builder using integer minor-unit math to avoid floating-point drift.",
-    outcome: "Achieved full keyboard navigation and instant line-item recalculation with zero external dependencies.",
-    tags: ["Vanilla JS", "WCAG AA", "CSS Grid"]
+    summary: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+    outcome: "Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.",
+    tags: ["Labore", "Dolore", "Magna"]
   }
 ];
 
