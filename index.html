@@ -1,14 +1,270 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>React + Laravel</title>
-    <script type="module" crossorigin src="/assets/index-0DdUbCTj.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DDtbmTJQ.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Mercer | Software &amp; Web Developer</title>
+  <meta name="description" content="Minimal portfolio of Alex Mercer, a software and web developer focused on reliable backend APIs, clean databases, and accessible web interfaces.">
+  <meta property="og:title" content="Alex Mercer | Software &amp; Web Developer">
+  <meta property="og:description" content="Selected engineering projects, technical stack, and experience.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about">
+        <span>Aries Vitalista</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#about">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 20a8 8 0 0 1 16 0"></path>
+                </svg>
+                <span>About</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#projects">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                <span>Projects</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#experience">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Experience</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#contact">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M3 7l9 6 9-6"></path>
+                </svg>
+                <span>Contact</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span>Dark mode</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="about" class="section hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-content">
+        <p class="eyebrow">Software &amp; Web Developer</p>
+        <h1 id="hero-heading" class="hero-title">
+          Building reliable web applications, structured APIs, and maintainable interfaces.
+        </h1>
+        <p class="hero-summary">
+          I design and ship full-stack web systems with clear data models, predictable error handling, and accessible frontend code.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Selected Work</a>
+          <a class="btn btn-secondary" href="#experience">Work History</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+            <p class="section-subtitle">Production-focused systems built with clean architecture and tested edge cases.</p>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="full-stack" aria-pressed="false">Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend</button>
+            <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
+          </div>
+        </div>
+
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-alt" aria-labelledby="experience-heading">
+      <div class="container">
+        <h2 id="experience-heading" class="section-title">Experience &amp; Core Stack</h2>
+        <p class="section-subtitle">Focused on correctness, security, and readable codebases.</p>
+
+        <div class="experience-layout">
+          <div class="timeline" aria-label="Work history">
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-period">2024 &ndash; Present</span>
+                <span class="timeline-org">Northstar Systems</span>
+              </div>
+              <h3 class="timeline-role">Junior Software Developer</h3>
+              <p class="timeline-desc">
+                Maintained REST endpoints, wrote parameterized SQL migrations, and refactored legacy form validation to reduce checkout errors.
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-period">2023 &ndash; 2024</span>
+                <span class="timeline-org">Harbor Digital</span>
+              </div>
+              <h3 class="timeline-role">Web Development Intern</h3>
+              <p class="timeline-desc">
+                Built responsive semantic HTML/CSS layouts, improved keyboard navigation, and automated cross-browser regression checks.
+              </p>
+            </article>
+          </div>
+
+          <aside class="skills-card" aria-labelledby="skills-heading">
+            <h3 id="skills-heading" class="skills-title">Technical Stack</h3>
+            <dl class="skills-list">
+              <div class="skill-row">
+                <dt>Frontend</dt>
+                <dd>HTML5, CSS3, Vanilla JavaScript, Accessibility (WCAG AA)</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Backend</dt>
+                <dd>PHP, Node.js, REST APIs, Session &amp; Token Auth</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Data</dt>
+                <dd>MySQL, PostgreSQL, Schema Migrations, Query Tuning</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Tooling</dt>
+                <dd>Git, Linux CLI, Automated Testing, CI Pipelines</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <h2 id="contact-heading" class="section-title">Contact</h2>
+            <p class="section-subtitle">Direct details for role inquiries and engineering collaborations.</p>
+
+            <dl class="contact-list">
+              <div class="contact-row">
+                <dt>Email</dt>
+                <dd><a class="contact-link" href="mailto:alex.mercer@example.com">alex.mercer@example.com</a></dd>
+              </div>
+              <div class="contact-row">
+                <dt>Location</dt>
+                <dd>Manila, Philippines (Remote-ready)</dd>
+              </div>
+              <div class="contact-row">
+                <dt>Availability</dt>
+                <dd>Open to full-time and contract roles</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="contact-form" action="mailto:alex.mercer@example.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="contact-name">Name</label>
+                <input class="form-input" id="contact-name" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Your name">
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contact-email">Email</label>
+                <input class="form-input" id="contact-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contact-message">Message</label>
+              <textarea class="form-input form-textarea" id="contact-message" name="message" rows="3" required maxlength="1000" placeholder="Project details or inquiry"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Alex Mercer. Built with semantic HTML, CSS, and JavaScript.</p>
+      <a class="footer-top" href="#about">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p id="dialog-category" class="dialog-category"></p>
+        <h3 id="dialog-title" class="dialog-title"></h3>
+      </div>
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Close project details">Close</button>
+    </div>
+    <p id="dialog-summary" class="dialog-summary"></p>
+    <div class="dialog-section">
+      <h4 class="dialog-subtitle">Architecture &amp; Outcome</h4>
+      <p id="dialog-outcome" class="dialog-text"></p>
+    </div>
+    <div class="dialog-section">
+      <h4 class="dialog-subtitle">Technologies</h4>
+      <ul id="dialog-tags" class="tag-list"></ul>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
 </html>
